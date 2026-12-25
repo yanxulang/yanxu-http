@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/yanxulang/yanxu-http/actions/workflows/ci.yml/badge.svg)](https://github.com/yanxulang/yanxu-http/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Yanxu 1.1.6+](https://img.shields.io/badge/言序-1.1.6%2B-b33.svg)](https://github.com/yanxulang/yanxu)
+[![Yanxu 1.2.1+](https://img.shields.io/badge/言序-1.2.1%2B-b33.svg)](https://github.com/yanxulang/yanxu)
 
 `yanxu-http` 是言序的严格 HTTP/1.1 服务端协议基础库。稳定版 `1.0.0` 负责安全解析请求、管理持久连接、编码响应，并提供表单、Cookie、路由视图和 WebSocket 握手边界；路由调度、中间件、模板与应用生命周期留给上层库。
 
@@ -80,7 +80,7 @@ yanbao install
 
 ## 兼容性
 
-- 最低言序：`1.1.6`；CI 同时验证当前稳定版 `1.1.8`；
+- 最低言序：`1.2.1`；CI 验证当前稳定版 `1.2.1`；
 - 协议：HTTP/1.1 服务端，严格 CRLF；
 - 平台：纯言序协议实现；TCP 集成在 Linux、macOS 与 Windows 的最低工具链矩阵中检查；
 - WebSocket：只负责版本 13 握手和连接所有权移交，不实现帧、压缩或关闭握手。
