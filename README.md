@@ -4,7 +4,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Yanxu 1.2.1+](https://img.shields.io/badge/言序-1.2.1%2B-b33.svg)](https://github.com/yanxulang/yanxu)
 
-`yanxu-http` 是言序的严格 HTTP/1.1 服务端协议基础库。稳定版 `1.0.0` 负责安全解析请求、管理持久连接、编码响应，并提供表单、Cookie、路由视图和 WebSocket 握手边界；路由调度、中间件、模板与应用生命周期留给上层库。
+`yanxu-http` 是言序的严格 HTTP/1.1 服务端协议基础库。稳定版 `1.1.0` 负责安全解析请求、管理持久连接、编码响应，并提供表单、Cookie、路由视图和 WebSocket 握手边界；路由调度、中间件、模板与应用生命周期留给上层库。
 
 ## 主要能力
 
