@@ -21,7 +21,7 @@ jobs:
         with:
           repository: YanXuLang/yanxu
           path: .yanxu/toolchain
-          ref: v1.2.1
+          ref: v1.5.0
       - name: 构建当前稳定言序
         run: cargo build --manifest-path .yanxu/toolchain/Cargo.toml --locked --bin yanxu
       - name: 清单、权限与文档结构
@@ -35,9 +35,9 @@ jobs:
           test "$(find examples -type f -name '*.yx' | wc -l)" -eq 4
           test "$(find benchmarks -type f -name '*.yx' | wc -l)" -eq 1
           test "$(find integration -type f -name '*.yx' | wc -l)" -eq 2
-          grep -F '版本 = "1.1.0"' 言序.toml
-          grep -F '公 定 版本：文 为 「1.1.0」；' src/言序HTTP.yx
-          grep -F '言序 = ">=1.2.1"' 言序.toml
+          grep -F '版本 = "1.2.0"' 言序.toml
+          grep -F '公 定 版本：文 为 「1.2.0」；' src/言序HTTP.yx
+          grep -F '言序 = ">=1.5.0"' 言序.toml
           grep -F '许可 = "MIT"' 言序.toml
           grep -F '文件 = []' 言序.toml
           grep -F '网络 = []' 言序.toml
@@ -96,8 +96,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - toolchain: 言序 1.2.1
-            ref: v1.2.1
+          - toolchain: 言序 1.5.0
+            ref: v1.5.0
     steps:
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
       - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6
@@ -116,7 +116,7 @@ jobs:
           python3 -B integration/持久连接.py --yanxu "$yanxu" --backend vm
 
   compatibility:
-    name: 言序 1.2.1 · ${{ matrix.os }}
+    name: 言序 1.5.0 · ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     strategy:
@@ -129,7 +129,7 @@ jobs:
         with:
           repository: YanXuLang/yanxu
           path: .yanxu-minimum
-          ref: v1.2.1
+          ref: v1.5.0
       - name: 构建最低言序
         run: cargo build --manifest-path .yanxu-minimum/Cargo.toml --locked --bin yanxu
       - name: 跨平台兼容验证

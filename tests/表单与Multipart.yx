@@ -13,7 +13,7 @@
 终
 
 法 请求字节（内容类型：文，正文：字节串） 则
-    定 首部：文 为 （（（「POST /upload HTTP/1.1\nHost: localhost\nContent-Type: 」 加 内容类型） 加 「\nContent-Length: 」） 加 整数文（字节.长度（正文）））；
+    定 首部：文 为 「POST /upload HTTP/1.1\r\nHost: localhost\r\nContent-Type: 」 加 内容类型 加 「\r\nContent-Length: 」 加 整数文（字节.长度（正文））；
     归 HTTP.解析请求（首部，正文）；
 终
 
@@ -51,7 +51,7 @@
 
 测试.相等（表单【「tag」】【1】，「b」）；
 
-测试.相等（表单【「note」】【0】，「line1\nline2」）；
+测试.相等（表单【「note」】【0】，「line1\r\nline2」）；
 
 测试.相等（表单【「space」】【0】，「a b」）；
 
@@ -76,11 +76,11 @@
 
 期待错误（超量表单，「YANXUN_LIMIT_FORM_COUNT」）；
 
-定 Multipart前缀：文 为 「--AaB03x\nContent-Disposition: form-data; name="title"\n\n言序\n--AaB03x\nContent-Disposition: form-data; name="tag"\n\none\n--AaB03x\nContent-Disposition: form-data; name="tag"\n\ntwo\n--AaB03x\nContent-Disposition: form-data; name="upload"; filename="C:\\\\fakepath\\\\a.bin"\nContent-Type: application/octet-stream\nX-Meta: yes\n\n」；
+定 Multipart前缀：文 为 「--AaB03x\r\nContent-Disposition: form-data; name="title"\r\n\r\n言序\r\n--AaB03x\r\nContent-Disposition: form-data; name="tag"\r\n\r\none\r\n--AaB03x\r\nContent-Disposition: form-data; name="tag"\r\n\r\ntwo\r\n--AaB03x\r\nContent-Disposition: form-data; name="upload"; filename="C:\\\\fakepath\\\\a.bin"\r\nContent-Type: application/octet-stream\r\nX-Meta: yes\r\n\r\n」；
 
 定 文件数据：字节串 为 字节.从数列（【0，255，13，10，45，45，65，97，66，48，51，120，45，45，88】）；
 
-定 Multipart正文：字节串 为 字节.拼接（字节.从文字（Multipart前缀），字节.拼接（文件数据，字节.从文字（「\n--AaB03x--\n」）））；
+定 Multipart正文：字节串 为 字节.拼接（字节.从文字（Multipart前缀），字节.拼接（文件数据，字节.从文字（「\r\n--AaB03x--\r\n」）））；
 
 定 多部请求 为 请求字节（「multipart/form-data; boundary="AaB03x"」，Multipart正文）；
 
@@ -148,21 +148,21 @@
 期待错误（Multipart有附录，「YANXUN_MULTIPART_EPILOGUE」）；
 
 法 Multipart缺结束（）：空 则
-    请求文字（「multipart/form-data; boundary=AaB03x」，「--AaB03x\nContent-Disposition: form-data; name="x"\n\ny」）.Multipart（）；
+    请求文字（「multipart/form-data; boundary=AaB03x」，「--AaB03x\r\nContent-Disposition: form-data; name="x"\r\n\r\ny」）.Multipart（）；
     归 空；
 终
 
 期待错误（Multipart缺结束，「YANXUN_EOF_MULTIPART_BOUNDARY」）；
 
 法 Multipart缺名称（）：空 则
-    请求文字（「multipart/form-data; boundary=b」，「--b\nContent-Disposition: form-data\n\nx\n--b--\n」）.Multipart（）；
+    请求文字（「multipart/form-data; boundary=b」，「--b\r\nContent-Disposition: form-data\r\n\r\nx\r\n--b--\r\n」）.Multipart（）；
     归 空；
 终
 
 期待错误（Multipart缺名称，「YANXUN_MULTIPART_NAME」）；
 
 法 Multipart扩展文件名（）：空 则
-    请求文字（「multipart/form-data; boundary=b」，「--b\nContent-Disposition: form-data; name="f"; filename*=UTF-8''a.txt\n\nx\n--b--\n」）.Multipart（）；
+    请求文字（「multipart/form-data; boundary=b」，「--b\r\nContent-Disposition: form-data; name="f"; filename*=UTF-8''a.txt\r\n\r\nx\r\n--b--\r\n」）.Multipart（）；
     归 空；
 终
 
