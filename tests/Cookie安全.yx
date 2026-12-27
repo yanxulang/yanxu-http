@@ -7,9 +7,9 @@
 法 重复文（片：文，次数：数）：文 则
     令 结果：文 为 「」；
     令 次：数 为 0；
-    当 （次 小于 次数） 则
-        置 结果 为 （结果 加 片）；
-        置 次 为 （次 加 1）；
+    当 次 小于 次数 则
+        置 结果 为 结果 加 片；
+        置 次 为 次 加 1；
     终
     归 结果；
 终
@@ -26,7 +26,7 @@
     归 空；
 终
 
-定 请求 为 HTTP.解析请求（「GET / HTTP/1.1\nHost: localhost\nCookie: sid=first; theme=dark\nCookie: sid=second」，字节.从文字（「」））；
+定 请求 为 HTTP.解析请求（「GET / HTTP/1.1\r\nHost: localhost\r\nCookie: sid=first; theme=dark\r\nCookie: sid=second」，字节.从文字（「」））；
 
 测试.相等（请求.Cookie值（「sid」），「first」）；
 
@@ -68,14 +68,14 @@
 期待错误（歧义逗号，「YANXUN_COOKIE_VALUE」）；
 
 法 名称过长（）：空 则
-    HTTP.解析Cookie（（重复文（「a」，257） 加 「=x」））；
+    HTTP.解析Cookie（重复文（「a」，257） 加 「=x」）；
     归 空；
 终
 
 期待错误（名称过长，「YANXUN_LIMIT_COOKIE_NAME_BYTES」）；
 
 法 值过长（）：空 则
-    HTTP.解析Cookie（（「a=」 加 重复文（「x」，4097）））；
+    HTTP.解析Cookie（「a=」 加 重复文（「x」，4097））；
     归 空；
 终
 
